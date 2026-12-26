@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deck16 for Mac</title>
+<script>document.documentElement.classList.add("js")</script>
+<meta name="description" content="The whole Unreal series. One app. On your Mac. Free and open source.">
+<meta property="og:title" content="Deck16">
+<meta property="og:description" content="The whole Unreal series. One app. On your Mac.">
+<meta property="og:url" content="https://playdeck16.github.io/">
+<meta property="og:image" content="https://playdeck16.github.io/img/social.jpg">
+<meta property="og:image:alt" content="Deck16 and the boxes of nine Unreal games">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.webp" type="image/webp">
+<meta name="theme-color" content="#07090c">
+<link rel="preload" href="fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="box.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="discover.css">
+</head>
+<body>
+<header class="site-head">
+  <a class="logo" href="#top" aria-label="Deck16, to the top">DECK<b>16</b></a>
+  <nav aria-label="Main">
+    <a href="#drop">Installing</a>
+    <a href="#consoles">Consoles</a>
+    <a href="#runs">What runs</a>
+    <a href="#discover">Discover</a>
+    <a href="#expert">Expert</a>
+    <a href="#thanks">Thanks</a>
+  </nav>
+  <details class="menu">
+    <summary aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg></summary>
+    <nav aria-label="Main, small">
+      <a href="#drop">Installing</a>
+      <a href="#consoles">Consoles</a>
+      <a href="#runs">What runs</a>
+      <a href="#discover">Discover</a>
+      <a href="#expert">Expert</a>
+      <a href="#thanks">Thanks</a>
+    </nav>
+  </details>
+  <a class="button small" href="#download">Download</a>
+</header>
+
+<main id="top">
+<section class="hero" id="games" aria-label="The games">
+  <div id="back" aria-hidden="true"></div>
+  <div class="wide first">
+    <div class="words">
+      <h1>The whole<br>Unreal series.<br>One app.<br><b>On your Mac.</b></h1>
+      <p class="lead">I always wanted to play every Unreal game on my Mac. That turned out to be a slightly unreasonable wish, so I built Deck16. Yes, UT4 too.</p>
+      <div class="buttons">
+        <a class="button" href="#download">Download for Mac</a>
+        <a class="link" href="https://github.com/playdeck16/deck16">Source code</a>
+      </div>
+      <p class="small">Free and open source. For Macs with an M1 or newer.</p>
+    </div>
+    <div class="play" id="stage">
+      <p id="shout" aria-hidden="true"></p>
+      <p id="said" class="unseen" role="status"></p>
+      <div id="scene" class="scene" aria-hidden="true"></div>
+      <p class="call">Grab me. <button type="button" data-mood="shake">Shake me.</button> <button type="button" data-mood="spin">Spin me.</button> <button type="button" data-mood="poke">Poke me.</button></p>
+      <button type="button" class="arrow" id="before" aria-label="Previous game"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 3.5 6 10l6.5 6.5"/></svg></button>
+      <button type="button" class="arrow" id="after" aria-label="Next game"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 3.5 14 10l-6.5 6.5"/></svg></button>
+    </div>
+  </div>
+  <div class="wide deck">
+    <div class="now">
+      <div>
+        <h2 id="game-name">Unreal Tournament, 1999</h2>
+        <p id="game-line">Fast, loud, and still the best deathmatch on the planet.</p>
+      </div>
+      <div class="pick">
+        <div id="versions" role="group" aria-label="Versions of this game"></div>
+        <p id="how" aria-live="polite"></p>
+      </div>
+    </div>
+    <div id="shelf" role="group" aria-label="Choose a game, or press 1 to 9"></div>
+  </div>
+</section>
+
+<section id="drop">
+  <div class="wide">
+    <div class="hot-head">
+      <div class="head">
+        <h2>Drop it like it's hot</h2>
+        <p class="lead">A ZIP in a 7z, in a folder, in another ZIP, in a folder called “stuff”, in one more 7z, in a RAR. <strong>It doesn't matter.</strong></p>
+      </div>
+      <div class="dance"><img src="img/hot.webp" width="134" height="241" alt="A man in black, dancing"></div>
+    </div>
+    <figure class="film">
+        <video src="img/drop.mp4" poster="img/drop.jpg" width="1600" height="1002" muted loop playsinline controls preload="metadata" aria-label="A folder called Unreal Series is opened and shows ten files, then it is dragged into Deck16, which lists the games in it and installs them"></video>
+        <div class="reel" hidden>
+          <button type="button" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="hold" d="M5.5 4h3.200v12H5.500zM11.300 4h3.200v12h-3.200z"/><path class="roll" d="M6 3.500v13L16.500 10z"/></svg></button>
+          <input type="range" min="0" max="1000" value="0" step="1" aria-label="Position in the film">
+        </div>
+      </figure>
+    <div class="two">
+      <div>
+        <h3>Drag in the whole folder. Done.</h3>
+        <p>Deck16 finds the games, shows you the list and installs what you want. Your files stay as they are.</p>
+      </div>
+      <p>No copy at hand? Unreal Gold, UT99, UT2004 and the UT4 Pre-Alpha install with one click. <span class="mute">The film is sped up.</span></p>
+    </div>
+
+    <div class="kinds">
+      <h3 id="kinds">You can also drop in</h3>
+      <ul aria-labelledby="kinds">
+        <li>Maps</li>
+        <li>map packs</li>
+        <li>mutators</li>
+        <li>skins</li>
+        <li>skin packs</li>
+        <li>characters</li>
+        <li>voices</li>
+        <li>weapons</li>
+        <li>music</li>
+        <li>textures</li>
+        <li>game modes</li>
+        <li>whole mods</li>
+        <li>demos</li>
+      </ul>
+      <p class="inside">Deck16 looks inside, works out which game it's for and puts it where it belongs. Start the game, there it is. Nothing to drop? Deck16 also finds over 62,000 maps, mutators, skins, characters and more, one click each.</p>
+      <figure class="film start skins">
+        <video src="img/skins.mp4" poster="img/skins.jpg" width="1600" height="1002" muted loop playsinline controls preload="none" aria-label="A ZIP with characters is dragged into Deck16 and installed. In UT2004 a Skaarj is picked in the player menu, then a match is seen from behind"></video>
+        <div class="reel" hidden>
+          <button type="button" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="hold" d="M5.5 4h3.200v12H5.500zM11.300 4h3.200v12h-3.200z"/><path class="roll" d="M6 3.500v13L16.500 10z"/></svg></button>
+          <input type="range" min="0" max="1000" value="0" step="1" aria-label="Position in the film">
+          <button type="button" class="loud" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.500v5h3.200L10.500 16V4L6.200 7.500z"/><path class="waves" d="M13 7a4.200 4.200 0 0 1 0 6M15.200 4.600a7.600 7.600 0 0 1 0 10.800"/><path class="none" d="m13 7.700 4.600 4.600M17.600 7.700 13 12.300"/></svg></button>
+        </div>
+      </figure>
+      <div class="two">
+        <div>
+          <h3>Try the Unreal II Roster for UT2004</h3>
+          <p>36 characters from Unreal II and XMP in one ZIP. Drop it in, pick one in the player menu, switch to behind view and admire. <span class="mute">Filmed in real time, with two cuts.</span></p>
+        </div>
+        <p>Skins by <a href="https://urpackage.net/">urPackage</a>. Beautiful work, thank you. Greetings from Deck16!</p>
+      </div>
+    </div>
+
+    <div class="demos">
+      <img src="img/demos.webp" width="846" height="930" loading="lazy" alt="The card Demos of Unreal Tournament: a switch to record matches, and three demos, each with buttons to watch, rename, show and delete it">
+      <div>
+        <h3>Keep the good matches</h3>
+        <p>Flip one switch and Deck16 records what you play. Finally, proof of that one flak&nbsp;shot.</p>
+        <p>Watch your demos again, rename them, or delete the evidence. Old ones from back then work, too. It's there for Unreal Gold, UT99, UT2003, UT2004, UT3, UT4 and XMP. If a UT99 or UT2004 demo needs a map you don't have, Deck16 goes looking for it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="consoles">
+  <div class="wide">
+    <div class="head">
+      <h2>Consoles? Just bring the game.</h2>
+      <p class="lead">Drop in your disc image. Deck16 downloads the right emulator, sets it up and starts the game.</p>
+    </div>
+    <ul id="lineup">
+      <li><div class="stand" aria-hidden="true"></div><a href="#run-dc"><b>UT</b><span>Dreamcast</span></a></li>
+      <li><div class="stand" aria-hidden="true"></div><a href="#run-ps2"><b>UT</b><span>PlayStation 2</span></a></li>
+      <li><div class="stand" aria-hidden="true"></div><a href="#run-uc"><b>Championship</b><span>Xbox</span></a></li>
+      <li><div class="stand" aria-hidden="true"></div><a href="#run-u2x"><b>Unreal II</b><span>Xbox</span></a></li>
+      <li><div class="stand" aria-hidden="true"></div><a href="#run-uc2"><b>Championship 2</b><span>Xbox</span></a></li>
+      <li><div class="stand" aria-hidden="true"></div><a href="#run-ut3ps3"><b>UT3</b><span>PlayStation 3</span></a></li>
+      <li><div class="stand" aria-hidden="true"></div><a href="#run-ut3x360"><b>UT3</b><span>Xbox 360</span></a></li>
+    </ul>
+    <div class="two">
+      <div>
+        <h3>Pick your version</h3>
+        <p>PC, Dreamcast or PlayStation 2? One click switches, and Deck16 tells you which one runs best. For the PlayStation 2 and the first Xbox, add the system files of your own console.</p>
+      </div>
+      <div>
+        <h3>Both Championships, now on PC</h3>
+        <p>Fans turned them into PC versions: <a href="https://github.com/Grabisoft/UnrealChampionshipPC">UnrealChampionshipPC</a> by Grabisoft and <a href="https://github.com/ClydeyEXE/uc2-recomp">uc2-recomp</a> by ClydeyEXE. Deck16 builds them from your Xbox disc image. That takes 20 to 40 minutes, once. The hard work is theirs, so give them a star.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="runs">
+  <div class="wide">
+    <div class="head">
+      <h2>What runs, and how well</h2>
+      <p class="lead">Frames per second, measured while playing on my M1&nbsp;Pro / 16&nbsp;GB. Its screen stops at 120. Click an underlined version for proof.</p>
+    </div>
+    <table class="runs">
+      <thead><tr><th scope="col">Game</th><th scope="col">Version</th><th scope="col">Rating</th><th scope="col" class="fps">FPS</th><th scope="col">Runs with</th><th scope="col">You bring</th></tr></thead>
+    <tbody>
+      <tr id="run-unreal"><th scope="rowgroup" rowspan="1">Unreal Gold</th><td class="version" data-id="unreal"><b>PC</b></td><td class="rate perfect">Perfect</td><td class="fps"><i>around</i> <b>119</b></td><td data-is="Runs with">OldUnreal's Mac patch</td><td data-is="You bring">Nothing, one click</td></tr>
+    </tbody>
+    <tbody>
+      <tr id="run-ut99"><th scope="rowgroup" rowspan="3">Unreal Tournament</th><td class="version" data-id="ut99"><b>PC</b></td><td class="rate perfect">Perfect</td><td class="fps"><i>around</i> <b>119</b></td><td data-is="Runs with">OldUnreal's Mac patch</td><td data-is="You bring">Nothing, one click</td></tr>
+      <tr id="run-dc"><td class="version" data-id="dc"><b>Dreamcast</b></td><td class="rate perfect">Perfect</td><td class="fps"><b>60</b></td><td data-is="Runs with"><a href="https://github.com/flyinghead/flycast">Flycast</a></td><td data-is="You bring">Disc image</td></tr>
+      <tr id="run-ps2"><td class="version" data-id="ps2"><b>PlayStation 2</b></td><td class="rate great">Great</td><td class="fps"><b>48–50</b></td><td data-is="Runs with"><a href="https://pcsx2.net/">PCSX2</a></td><td data-is="You bring">Disc image, BIOS</td></tr>
+    </tbody>
+    <tbody>
+      <tr id="run-uc-port"><th scope="rowgroup" rowspan="2">Unreal Championship</th><td class="version" data-id="uc-port"><b>PC port</b></td><td class="rate perfect">Perfect</td><td class="fps"><i>around</i> <b>114</b><sup>*</sup></td><td data-is="Runs with">Wine</td><td data-is="You bring">Xbox disc image</td></tr>
+      <tr id="run-uc"><td class="version" data-id="uc"><b>Xbox</b></td><td class="rate not">Not recommended</td><td class="fps"><b>45–59</b><i>, crashes</i></td><td data-is="Runs with"><a href="https://xemu.app/">xemu</a></td><td data-is="You bring">Disc image, BIOS, boot&nbsp;ROM</td></tr>
+    </tbody>
+    <tbody>
+      <tr id="run-ut2003"><th scope="rowgroup" rowspan="1">Unreal Tournament 2003</th><td class="version" data-id="ut2003"><b>PC</b></td><td class="rate perfect">Perfect</td><td class="fps"><i>around</i> <b>114</b></td><td data-is="Runs with">Wine</td><td data-is="You bring">Your copy and key</td></tr>
+    </tbody>
+    <tbody>
+      <tr id="run-unreal2"><th scope="rowgroup" rowspan="3">Unreal II</th><td class="version" data-id="unreal2"><b>PC</b></td><td class="rate perfect">Perfect</td><td class="fps"><i>around</i> <b>120</b></td><td data-is="Runs with">Wine</td><td data-is="You bring">Your copy</td></tr>
+      <tr id="run-xmp"><td class="version" data-id="xmp"><b>XMP, multiplayer</b></td><td class="rate perfect">Perfect</td><td class="fps"><i>around</i> <b>115</b></td><td data-is="Runs with">Wine</td><td data-is="You bring">XMP, free from its community</td></tr>
+      <tr id="run-u2x"><td class="version" data-id="u2x"><b>Xbox</b></td><td class="rate not">Not recommended</td><td class="fps"><b>15–31</b></td><td data-is="Runs with"><a href="https://xemu.app/">xemu</a></td><td data-is="You bring">Disc image, BIOS, boot&nbsp;ROM</td></tr>
+    </tbody>
+    <tbody>
+      <tr id="run-ut2004"><th scope="rowgroup" rowspan="1">Unreal Tournament 2004</th><td class="version" data-id="ut2004"><b>PC</b></td><td class="rate perfect">Perfect</td><td class="fps"><i>around</i> <b>114</b></td><td data-is="Runs with">OldUnreal's Mac patch</td><td data-is="You bring">Nothing, one click</td></tr>
+    </tbody>
+    <tbody>
+      <tr id="run-uc2-port"><th scope="rowgroup" rowspan="2">Unreal Championship 2</th><td class="version" data-id="uc2-port"><b>PC port</b></td><td class="rate perfect">Perfect</td><td class="fps"><i>around</i> <b>114</b><sup>*</sup></td><td data-is="Runs with">Wine</td><td data-is="You bring">Xbox disc image</td></tr>
+      <tr id="run-uc2"><td class="version" data-id="uc2"><b>Xbox</b></td><td class="rate playable">Playable</td><td class="fps"><b>11–49</b></td><td data-is="Runs with"><a href="https://xemu.app/">xemu</a></td><td data-is="You bring">Disc image, BIOS, boot&nbsp;ROM</td></tr>
+    </tbody>
+    <tbody>
+      <tr id="run-ut3"><th scope="rowgroup" rowspan="3">Unreal Tournament 3</th><td class="version" data-id="ut3"><b>PC</b></td><td class="rate perfect">Perfect</td><td class="fps"><i>around</i> <b>116</b></td><td data-is="Runs with">Wine</td><td data-is="You bring">Your copy</td></tr>
+      <tr id="run-ut3x360"><td class="version" data-id="ut3x360"><b>Xbox 360</b></td><td class="rate perfect">Perfect</td><td class="fps"><b>60</b></td><td data-is="Runs with"><a href="https://github.com/xenios-jp/XeniOS">XeniOS</a></td><td data-is="You bring">Disc image</td></tr>
+      <tr id="run-ut3ps3"><td class="version" data-id="ut3ps3"><b>PlayStation 3</b></td><td class="rate great">Great</td><td class="fps"><b>56–58</b></td><td data-is="Runs with"><a href="https://rpcs3.net/">RPCS3</a></td><td data-is="You bring">Game folder</td></tr>
+    </tbody>
+    <tbody>
+      <tr id="run-ut4"><th scope="rowgroup" rowspan="1">Unreal Tournament 4</th><td class="version" data-id="ut4"><b>PC, Pre-Alpha</b></td><td class="rate perfect">Perfect</td><td class="fps"><i>around</i> <b>100</b><sup>*</sup></td><td data-is="Runs with">Wine</td><td data-is="You bring">Nothing, one click</td></tr>
+    </tbody>
+    </table>
+    <div class="two small">
+      <p>* Measured on an M1&nbsp;Pro / 16&nbsp;GB, 1080p, in a match with bots.</p>
+      <p>The Wine numbers need macOS 26.4 or newer. Older versions get a slower Wine, and UT2003 and UT3 are no fun on it. UT2003 can hitch for a moment when an effect shows up for the first time after a start.</p>
+    </div>
+  </div>
+</section>
+
+<section id="discover">
+  <div class="wide">
+    <div class="head">
+      <h2>Discover the app</h2>
+      <p class="lead">This is the real thing, minus the games. Click everything, you can't break it. It speaks English, German, French, Spanish, Italian and Polish.</p>
+    </div>
+  </div>
+  <div class="disc" id="disc" data-state="poster">
+    <div class="disc-bar" aria-hidden="true"><i></i><i></i><i></i><span>Deck16</span></div>
+    <div class="disc-stage" id="disc-stage">
+      <picture class="disc-poster"><source media="(max-width: 720px)" srcset="img/discover-n.webp"><img src="img/discover-w.webp" width="1240" height="770" loading="lazy" alt="The start page of Deck16, with the boxes of the series on a shelf"></picture>
+      <div class="disc-start">
+        <button type="button" class="disc-play" id="disc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg><span>Start the tour</span></button>
+        <p>Nothing gets installed, and it stays quiet until you want music.</p>
+      </div>
+      <div class="disc-over" id="disc-over"></div>
+    </div>
+    <div class="disc-tools" id="disc-tools" hidden>
+      <div class="disc-pages" id="disc-pages" role="group" aria-label="Pages of the app"></div>
+      <button type="button" class="disc-switch" id="disc-switch" role="switch" aria-checked="true"><i aria-hidden="true"></i><span>Speech bubbles</span></button>
+    </div>
+  </div>
+  <noscript><p class="wide">The tour needs JavaScript.</p></noscript>
+</section>
+
+<section id="expert">
+  <div class="wide">
+    <div class="head">
+      <h2>For people with opinions about netcode</h2>
+      <p class="lead">Still know your way around User.ini? Good. Here's an editor for it, and for all the others.</p>
+    </div>
+    <div class="ini">
+      <figure>
+        <img src="img/ini.jpg" width="1260" height="1150" loading="lazy" alt="UT2004.ini open in the editor of Deck16, with coloured sections, keys and values">
+        <figcaption><h3>The whole file</h3><p>Colours, a search, and an undo for when you break it. Deck16 keeps the previous version, and never touches a line you changed by hand.</p></figcaption>
+      </figure>
+      <figure>
+        <img src="img/ini-diff.jpg" width="1260" height="1023" loading="lazy" alt="Only the lines that differ from a fresh game, each with an explanation and a reset button">
+        <figcaption><h3>Only what you changed</h3><p>Hides everything that's still at its default. The rest shows the original value and a reset button.</p></figcaption>
+      </figure>
+    </div>
+    <div class="keys">
+      <dl>
+        <div><dt>[User.ini]</dt><dd>Binds, mouse, FOV, weapon order. The one everybody breaks first.</dd></div>
+        <div><dt>[UT2004.ini]</dt><dd>Graphics, sound, netspeed. UT99 calls it UnrealTournament.ini.</dd></div>
+        <div><dt>[UTEngine.ini]</dt><dd>UT3, graphics and net. The binds are in UTInput.ini.</dd></div>
+        <div><dt>[Engine.ini]</dt><dd>UT4. Same idea, new names.</dd></div>
+      </dl>
+      <dl>
+        <div><dt>cm/360</dt><dd>Same hand movement, same turn, in every game that supports it.</dd></div>
+        <div><dt>Benchmark</dt><dd>Half a minute in a fixed scene shows what a setting really does.</dd></div>
+        <div><dt>Share codes</dt><dd>Your settings as a short code for a friend.</dd></div>
+        <div><dt>Console</dt><dd>Old habit? Press <kbd>~</kbd> on this page. <button type="button" id="open-console">Or click here.</button></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wide">
+    <div class="head">
+      <h2>Get Deck16</h2>
+      <p class="lead">Free. For Macs with an M1 or newer, from macOS&nbsp;13. Four steps, and two of them are Apple's fault.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <div class="stage"><a class="button" href="https://github.com/playdeck16/deck16/releases/latest/download/Deck16-macOS.dmg">Download for Mac</a></div>
+        <h3>Download it</h3>
+        <p>Get the DMG and open it. It's about 149&nbsp;MB.</p>
+      </li>
+      <li>
+        <div class="stage over" role="img" aria-label="The icon of Deck16, an arrow, and the Applications folder">
+          <span><img src="img/icon.webp" width="84" height="84" loading="lazy" alt="">Deck16</span>
+          <svg class="way" viewBox="0 0 90 24" aria-hidden="true"><path d="M3 12h76" stroke-dasharray="4 7"/><path d="m73 5 8 7-8 7"/></svg>
+          <span><svg viewBox="0 0 104 84" aria-hidden="true"><path fill="#2f8fc6" d="M4 12a8 8 0 0 1 8-8h22c3 0 5 1 7 3l5 5h46a8 8 0 0 1 8 8v54a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8z"/><path fill="#56b6e8" d="M4 28a7 7 0 0 1 7-7h82a7 7 0 0 1 7 7v46a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8z"/><path fill="none" stroke="#2f8fc6" stroke-width="4.5" stroke-linecap="round" d="m52 36-14 30M52 36l14 30M36 57h32"/></svg>Applications</span>
+        </div>
+        <h3>Drag it over</h3>
+        <p>Pull Deck16 into your Applications folder. You know the move.</p>
+      </li>
+      <li>
+        <div class="stage" role="img" aria-label="The message of macOS: Deck16 Not Opened, with the buttons Move to Trash and Done. Done is marked.">
+          <div class="alert">
+            <b>“Deck16” Not Opened</b>
+            <p>Apple could not verify “Deck16” is free of malware that may harm your Mac or compromise your privacy.</p>
+            <span class="trash">Move to Trash</span><span class="here-click">Done</span>
+          </div>
+        </div>
+        <h3>Open it, click Done</h3>
+        <p>Deck16 isn't notarized by Apple, so macOS says no the first time. Not the blue button. The other one.</p>
+      </li>
+      <li>
+        <div class="stage"><div class="anyway"><img src="img/open-anyway.webp" width="460" height="172" loading="lazy" alt="Privacy &amp; Security in the System Settings: Deck16 was blocked to protect your Mac, with the button Open Anyway marked"><i class="here-click"></i></div></div>
+        <h3>Click Open Anyway</h3>
+        <p>It's in <strong>System Settings › Privacy &amp; Security</strong>, under Security. Enter your password once, and that's it.</p>
+      </li>
+    </ol>
+    <figure class="film start">
+        <video src="img/start.mp4" poster="img/start.jpg" width="1600" height="1002" muted loop playsinline controls preload="none" aria-label="Deck16 is dragged from the DMG into the Applications folder and allowed in the System Settings, then it installs UT2004 and a map, and the game is played, with a clock running"></video>
+        <div class="reel" hidden>
+          <button type="button" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="hold" d="M5.5 4h3.200v12H5.500zM11.300 4h3.200v12h-3.200z"/><path class="roll" d="M6 3.500v13L16.500 10z"/></svg></button>
+          <input type="range" min="0" max="1000" value="0" step="1" aria-label="Position in the film">
+          <button type="button" class="loud" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.500v5h3.200L10.500 16V4L6.200 7.500z"/><path class="waves" d="M13 7a4.200 4.200 0 0 1 0 6M15.200 4.600a7.600 7.600 0 0 1 0 10.800"/><path class="none" d="m13 7.700 4.600 4.600M17.600 7.700 13 12.300"/></svg></button>
+        </div>
+      </figure>
+    <div class="two">
+      <div>
+        <h3>From DMG to first shot: 4:20</h3>
+        <p>Install Deck16, get past Apple, install UT2004, grab a Christmas map, play. The 3.1&nbsp;GB download is in there. With your line it may take longer. Or shorter.</p>
+      </div>
+      <p><span class="mute">The film is sped up. The clock isn't.</span></p>
+    </div>
+    <details class="sum">
+      <summary>Check your download</summary>
+      <p>For the careful ones: this prints the SHA-256 of your file. It has to match the one on the <a href="https://github.com/playdeck16/deck16/releases/latest">release page</a>.</p>
+      <code>shasum -a 256 ~/Downloads/Deck16-macOS.dmg</code>
+      <p>The current one:</p>
+      <code class="sha">a9eb4d24964785dcaeb88c2d33559602e5b326dd26f0a838105cfa54a09218a9</code>
+    </details>
+  </div>
+</section>
+
+<section id="fun">
+  <div class="wide">
+    <p class="big">Built for fun.</p>
+    <ul class="four">
+      <li><b>Open to the last line</b>Under the GPL-3.0. Fork it, change it, make it better.</li>
+      <li><b>Knows nothing about you</b>No telemetry, no account, no ads. Once a day Deck16 asks this website for new versions. It sends nothing about you.</li>
+      <li><b>Checked downloads</b>Every game, patch and emulator has to match a fixed checksum.</li>
+      <li><b>Leaves cleanly</b>Deck16 only uninstalls what it installed.</li>
+    </ul>
+    <p class="broken">Something broken? <a href="https://github.com/playdeck16/deck16/issues">Tell me.</a></p>
+  </div>
+</section>
+
+<section id="thanks">
+  <div class="wide">
+    <div class="head">
+      <h2>Thanks to</h2>
+      <p class="lead">Deck16 stands on the work of many others. If it makes you happy, show them some love.</p>
+    </div>
+    <div class="names">
+      <div>
+      <div>
+        <h3>Keeping the games alive</h3>
+        <ul>
+        <li><a href="https://www.oldunreal.com/phpBB3/donate"><b>OldUnreal</b><span class=gives>Donate</span></a></li>
+        <li><a href="https://333networks.com/donate"><b>333networks</b><span class=gives>Donate</span></a></li>
+        <li><a href="https://www.ut4ever.org/"><b>UT4ever · UT4 Master Server</b><span>Say thanks</span></a></li>
+        <li><a href="https://ut3.sk/en/play"><b>UT3.sk</b><span>Say thanks</span></a></li>
+        <li><a href="https://github.com/jmortley/netcodeplus-launcher"><b>NetcodePlus · UT4 Community Launcher</b><span>Say thanks</span></a></li>
+        <li><a href="https://github.com/aldehir/UT4-UltiCross"><b>UltiCross</b><span>Say thanks</span></a></li>
+        <li><a href="https://discord.gg/utpugs"><b>UTPugs</b><span>Say thanks</span></a></li>
+        <li><a href="https://discord.gg/EcUMZjFY3q"><b>Instagib Nation</b><span>Say thanks</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Maps, skins and pictures</h3>
+        <ul>
+        <li><a href="https://unrealarchive.org/general/documents/unreal-archive/documentation/index.html"><b>Unreal Archive</b><span>Say thanks</span></a></li>
+        <li><a href="https://archive.org/donate"><b>Internet Archive</b><span class=gives>Donate</span></a></li>
+        <li><a href="https://utcustomcontent.com/"><b>UT Custom Content</b><span>Say thanks</span></a></li>
+        <li><a href="https://urpackage.net/"><b>urPackage</b><span>Say thanks</span></a></li>
+        <li><a href="https://sites.google.com/view/unrealhdtextures/download-hd-textures"><b>Unreal HD Textures</b><span>Say thanks</span></a></li>
+        <li><a href="https://gamesdb.launchbox-app.com"><b>LaunchBox Games Database</b><span>Say thanks</span></a></li>
+        </ul>
+      </div>
+      </div>
+      <div>
+      <div>
+        <h3>PC games on a Mac</h3>
+        <ul>
+        <li><a href="https://www.winehq.org/donate"><b>Wine</b><span class=gives>Donate</span></a></li>
+        <li><a href="https://www.codeweavers.com/crossover"><b>CodeWeavers · CrossOver</b><span>Say thanks</span></a></li>
+        <li><a href="https://ko-fi.com/gcenx"><b>Gcenx · Wine for Mac</b><span class=gives>Donate</span></a></li>
+        <li><a href="https://github.com/Sikarugir-App/Sikarugir"><b>Sikarugir</b><span class=gives>Donate</span></a></li>
+        <li><a href="https://github.com/athei/mach9"><b>Mach9 · mtld3d</b><span>Say thanks</span></a></li>
+        <li><a href="https://github.com/3Shain/dxmt"><b>DXMT · 3Shain</b><span>Say thanks</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Consoles and ports</h3>
+        <ul>
+        <li><a href="https://xemu.app/"><b>xemu</b><span class=gives>Donate</span></a></li>
+        <li><a href="https://pcsx2.net/"><b>PCSX2</b><span>Say thanks</span></a></li>
+        <li><a href="https://github.com/flyinghead/flycast"><b>Flycast</b><span>Say thanks</span></a></li>
+        <li><a href="https://rpcs3.net/"><b>RPCS3</b><span class=gives>Donate</span></a></li>
+        <li><a href="https://xenia.jp/"><b>Xenia · Xenia Canary</b><span>Say thanks</span></a></li>
+        <li><a href="https://github.com/xenios-jp/XeniOS"><b>XeniOS</b><span>Say thanks</span></a></li>
+        <li><a href="https://github.com/Grabisoft/UnrealChampionshipPC"><b>UnrealChampionshipPC · Grabisoft</b><span>Say thanks</span></a></li>
+        <li><a href="https://github.com/ClydeyEXE/uc2-recomp"><b>uc2-recomp · ClydeyEXE</b><span>Say thanks</span></a></li>
+        <li><a href="https://github.com/sp00nznet/xboxrecomp"><b>xboxrecomp · sp00nznet</b><span>Say thanks</span></a></li>
+        </ul>
+      </div>
+      </div>
+    </div>
+    <ul class="names last">
+        <li><a href="https://www.unrealtournament.com"><b>Epic Games</b><span>Say thanks</span></a></li>
+    </ul>
+    <p class="small">Built with a lot of help from AI, tested by a very stubborn human. Have fun, and see you on Deck&nbsp;16.</p>
+    <p class="soon"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M1 1h10.4v10.4H1zM12.6 1H23v10.4H12.6zM1 12.6h10.4V23H1zM12.6 12.6H23V23H12.6z"/></svg>Windows soon.</span></p>
+  </div>
+</section>
+<dialog id="shot" aria-label="Measurement">
+  <div class="proof"><img alt=""><img class="lens" alt="" hidden></div>
+  <div class="told"><h3></h3><p></p><form method="dialog"><button class="button">Close</button></form></div>
+</dialog>
+</main>
+
+<dialog id="console" aria-label="Console">
+  <div class="log" role="log"></div>
+  <form><label for="typed">&gt;</label><input id="typed" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command"></form>
+  <button type="button" class="shut" aria-label="Close the console"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg></button>
+</dialog>
+<p id="fps" aria-hidden="true" hidden></p>
+
+<footer><div class="wide">
+  <span class="logo">DECK<b>16</b></span>
+  <p>Unofficial community project. Free, no account, no tracking. The box art and game pictures shown here belong to their owners.</p>
+</div></footer>
+<script type="module" src="live-box.js"></script>
+<script type="module" src="site.js"></script>
+<script type="module" src="discover.js"></script>
+<script type="module" src="console.js"></script>
+</body>
+</html>

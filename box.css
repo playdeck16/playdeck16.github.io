@@ -1,0 +1,813 @@
+
+/* SPDX-License-Identifier: GPL-3.0-only */
+
+/* A box in space. --w, --h and --d come from components/box.ts. Nothing on
+   the box itself may use opacity or filter: both would flatten it. The
+   sides overlap by 0.6px, so that no light shows through the edges. */
+
+@property --anger {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.box {
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  transform-style: preserve-3d;
+  touch-action: none;
+}
+
+.face {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--w);
+  height: var(--h);
+  background: #0a0d10 0 0 / 100% 100% no-repeat;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.box.angry .face {
+  box-shadow: inset 0 0 0 999px rgb(214 28 18 / var(--anger, 0));
+}
+
+.front {
+  transform: translateZ(calc(var(--d) / 2 - 0.6px));
+  overflow: hidden;
+}
+
+.back {
+  transform: rotateY(180deg) translateZ(calc(var(--d) / 2 - 0.6px));
+}
+
+.back.whole {
+  background-size: contain;
+  background-position: center;
+  background-color: #000;
+}
+
+.edge {
+  left: calc(50% - var(--d) / 2);
+  width: var(--d);
+}
+
+.edge.left {
+  transform: rotateY(-90deg) translateZ(calc(var(--w) / 2 - 0.6px));
+}
+
+.edge.right {
+  transform: rotateY(90deg) translateZ(calc(var(--w) / 2 - 0.6px));
+}
+
+.lid {
+  top: calc(50% - var(--d) / 2);
+  height: var(--d);
+}
+
+.lid.top {
+  transform: rotateX(90deg) translateZ(calc(var(--h) / 2 - 0.6px));
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.08), rgb(0 0 0 / 0.35)),
+    var(--box-colour);
+}
+
+.lid.bottom {
+  transform: rotateX(-90deg) translateZ(calc(var(--h) / 2 - 0.6px));
+  background: #050608;
+}
+
+/* Light from the upper left. */
+.front::after,
+.back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    118deg,
+    rgb(255 255 255 / 0.07),
+    rgb(255 255 255 / 0) 30%,
+    rgb(0 0 0 / 0) 70%,
+    rgb(0 0 0 / 0.14)
+  );
+  pointer-events: none;
+}
+
+.edge.right:not(.plastic)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.22);
+}
+
+/* ---------------------------------------- a side without its own scan */
+
+.edge.made {
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.55), rgb(255 255 255 / 0.07) 45%, rgb(0 0 0 / 0.5)),
+    var(--box-colour);
+}
+
+.edge-print {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--h);
+  height: var(--d);
+  padding: 0 6%;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.edge-print img {
+  flex: none;
+  width: auto;
+  max-width: 66%;
+  height: 76%;
+  object-fit: contain;
+}
+
+.edge-print span {
+  font: 700 calc(var(--d) * 0.32) / 1 var(--display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #d9dde2;
+}
+
+.face.plain {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 9%;
+  background:
+    linear-gradient(150deg, rgb(255 255 255 / 0.1), rgb(0 0 0 / 0) 45%, rgb(0 0 0 / 0.5)),
+    var(--box-colour);
+}
+
+.face.plain b {
+  font: 700 calc(var(--h) * 0.062) / 1.1 var(--display);
+}
+
+.face.plain span {
+  font-size: max(11px, calc(var(--h) * 0.036));
+  line-height: 1.35;
+  color: var(--soft);
+}
+
+/* The logo of the game on plain green. */
+.logo-plate {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8%;
+  text-align: center;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgb(255 255 255 / 0.05), transparent 60%),
+    linear-gradient(160deg, #173d3b, #0c2223 72%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05);
+}
+
+.logo-plate img {
+  width: 64%;
+  max-height: 46%;
+  object-fit: contain;
+  opacity: 0.88;
+}
+
+.logo-plate span {
+  font: 600 18px/1.25 var(--display);
+  color: rgb(255 255 255 / 0.86);
+}
+
+/* ------------------------------------ DVD case: a printed paper inlay
+   under clear plastic, with a spine, a seam and a notch for the thumb */
+
+.case {
+  --around: linear-gradient(var(--rim-dark), var(--rim));
+  --rim-dark: #0b0c0e;
+  --rim: #15171a;
+  --plastic: linear-gradient(90deg, #050506, #17191c 18%, #2a2d31 46%, #1a1c1f 70%, #060607);
+  --plastic-lid: linear-gradient(180deg, #050506, #22252a 40%, #16181b 70%, #050506);
+}
+
+/* The first Xbox: dark green that lets a little light through. */
+.shell-xbox {
+  --rim-dark: #0f2109;
+  --rim: #1c3a12;
+  --plastic: linear-gradient(90deg, #0a1806, #1d3d13 18%, #37662a 46%, #224717 70%, #0a1806);
+  --plastic-lid: linear-gradient(180deg, #0a1806, #2c5520 40%, #1d3d13 70%, #0a1806);
+}
+
+/* The Xbox 360: a lighter, yellower green. */
+.shell-xbox360 {
+  --rim-dark: #3c5f1a;
+  --rim: #5d8a2b;
+  --plastic: linear-gradient(90deg, #2a4610, #577f27 18%, #8dba49 46%, #5c882a 70%, #2a4610);
+  --plastic-lid: linear-gradient(180deg, #2a4610, #7aa63d 40%, #577f27 70%, #2a4610);
+}
+
+/* Clear plastic, as around the games of the PlayStation 3 and the Dreamcast. */
+.shell-clear {
+  --rim-dark: #8d959b;
+  --rim: #b9c0c5;
+  --plastic: linear-gradient(90deg, #5d646a, #a2a9af 18%, #dde2e5 46%, #adb4b9 70%, #5f666c);
+  --plastic-lid: linear-gradient(180deg, #5d646a, #cdd3d7 40%, #a2a9af 70%, #5d646a);
+}
+
+.face.inlay {
+  background-origin: content-box, border-box;
+  background-clip: content-box, border-box;
+}
+
+/* ------------------------- the case of a CD, as the Dreamcast has it:
+   the booklet behind the lid with the ridged hinge to its left, the card
+   under the tray at the back, no notch for the thumb */
+
+.jewel .front.inlay {
+  --hinge: calc(var(--h) * 0.142);
+  padding: calc(var(--h) * 0.02) calc(var(--h) * 0.012) calc(var(--h) * 0.02)
+    calc(var(--h) * 0.152);
+  background-origin: content-box, border-box, border-box, border-box;
+  background-clip: content-box, border-box, border-box, border-box;
+  background-size: 100% 100%, var(--hinge) 100%, var(--hinge) 100%, 100% 100%;
+  background-position: 0 0, calc(var(--h) * 0.006) 0, calc(var(--h) * 0.006) 0, 0 0;
+}
+
+.jewel .front {
+  --around:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.16) 0 1px, rgb(0 0 0 / 0.2) 1px 3px),
+    linear-gradient(90deg, rgb(0 0 0 / 0.5), rgb(255 255 255 / 0.1) 40%, rgb(0 0 0 / 0.35)),
+    linear-gradient(var(--rim-dark), var(--rim));
+}
+
+.jewel .back.inlay {
+  padding: calc(var(--h) * 0.028) calc(var(--h) * 0.014);
+}
+
+.jewel .edge.left.inlay {
+  padding: calc(var(--h) * 0.028) 0;
+}
+
+.jewel .edge.plastic::before {
+  display: none;
+}
+
+.front.inlay {
+  padding: calc(var(--h) * 0.014) calc(var(--h) * 0.016) calc(var(--h) * 0.014)
+    calc(var(--h) * 0.004);
+}
+
+.back.inlay {
+  padding: calc(var(--h) * 0.014) calc(var(--h) * 0.004) calc(var(--h) * 0.014)
+    calc(var(--h) * 0.016);
+}
+
+.edge.left.inlay {
+  padding: calc(var(--h) * 0.014) 0;
+}
+
+.case .edge.made {
+  border: solid var(--rim-dark);
+  border-width: calc(var(--h) * 0.014) 0;
+}
+
+.edge.plastic {
+  background: var(--plastic);
+}
+
+.lid.plastic {
+  background: var(--plastic-lid);
+}
+
+.edge.plastic::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 2px);
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(
+    90deg,
+    rgb(0 0 0 / 0.95),
+    rgb(0 0 0 / 0.7) 45%,
+    rgb(255 255 255 / 0.16) 78%,
+    rgb(255 255 255 / 0)
+  );
+}
+
+.edge.plastic::before {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: calc(50% - var(--h) * 0.045);
+  z-index: 1;
+  height: calc(var(--h) * 0.09);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(0 0 0 / 0.85),
+    rgb(0 0 0 / 0.55) 55%,
+    rgb(255 255 255 / 0.07) 82%,
+    transparent
+  );
+}
+
+.lid.plastic::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 2px);
+  height: 4px;
+  background: linear-gradient(
+    180deg,
+    rgb(0 0 0 / 0.95),
+    rgb(0 0 0 / 0.7) 45%,
+    rgb(255 255 255 / 0.16) 78%,
+    rgb(255 255 255 / 0)
+  );
+}
+
+/* -------------------- old cardboard: worn edges and a fine print grain */
+
+.carton .face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: var(--grain, none) 0 0 / 160px 160px;
+  opacity: 0.16;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    inset 0 0 4px 1px rgb(0 0 0 / 0.5),
+    inset 0 0 14px rgb(40 30 20 / 0.18);
+  pointer-events: none;
+}
+/* SPDX-License-Identifier: GPL-3.0-only */
+
+/* The platform and its light. Only transform and opacity move. */
+
+.pad {
+  position: relative;
+  pointer-events: none;
+}
+
+.pad-picture {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The turned platform, drawn over its picture (see motion/pad-turn.ts). */
+.pad-turning {
+  position: absolute;
+  left: -12%;
+  top: 0;
+  z-index: 1;
+  width: 124%;
+  height: 124%;
+  transform: translateY(-9.677%);
+}
+
+.pad.turning .pad-picture {
+  visibility: hidden;
+}
+
+/* The rendered steps of a turning platform (see motion/pad-steps.ts): a
+   window with room around the picture, the two nearest steps in it. They lie
+   on the graphics card all the time; a turn only moves and fades them. At
+   rest they fade away over the sharper picture. */
+.pad-steps {
+  position: absolute;
+  left: -12%;
+  top: 0;
+  z-index: 1;
+  width: 124%;
+  height: 124%;
+  transform: translateY(-9.677%);
+  opacity: 0;
+  transition: opacity 0.26s ease-out;
+  will-change: opacity;
+}
+
+.pad.turning .pad-steps {
+  opacity: 1;
+  transition: none;
+}
+
+.pad-steps .step {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: opacity;
+}
+
+.pad-steps img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  will-change: transform;
+}
+
+/* The last step gives way to the picture underneath. */
+.pad-turning.settling {
+  opacity: 0;
+  transition: opacity 0.26s ease-out;
+}
+
+.pad .lamps {
+  transition: opacity 0.4s;
+}
+
+.pad.turning .lamps {
+  opacity: 0;
+  transition: none;
+}
+
+.pad-foot {
+  fill: #080b0e;
+}
+
+.pad-top {
+  fill: #1b2329;
+  stroke: rgb(220 235 240 / 0.35);
+}
+
+.pad-groove {
+  fill: #0b1013;
+}
+
+.pad-ring {
+  fill: rgba(var(--light), 0.35);
+  stroke: rgba(var(--light), 0.95);
+  stroke-width: 2;
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+/* The light comes on in parts (see components/pad.ts): first each part gets
+   its place in the picture, one part per frame, and only then it fades in.
+   All of it in one frame holds up whatever else moves at that moment. */
+.pad .glow,
+.pad .sparks.near {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.pad.lit .glow {
+  opacity: 1;
+}
+
+.pad.lit .sparks.near {
+  opacity: 0.8;
+}
+
+/* What is not switched on rests completely. */
+.pad:not(.part-1) :is(.ring, .lamps),
+.pad:not(.part-2) .beam,
+.pad:not(.part-3) :is(.sparks, .mist) {
+  visibility: hidden;
+}
+
+.pad:not(.part-1) :is(.ring, .lamps) *,
+.pad:not(.part-2) :is(.beam, .haze),
+.pad:not(.part-3) .mist * {
+  animation-play-state: paused;
+}
+
+/* The ring of light, seen at an angle. */
+.ring {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--centre) * 100%);
+  width: calc(var(--ring) * 200%);
+  aspect-ratio: 1 / var(--flat, 0.2);
+  transform: translate(-50%, -50%);
+}
+
+.ring i {
+  position: absolute;
+}
+
+.ring .pulse {
+  inset: -60% -30%;
+  background: radial-gradient(
+    closest-side,
+    rgba(var(--light), 0.5),
+    rgba(var(--light), 0.16) 50%,
+    rgba(var(--light), 0)
+  );
+  animation: pulse 3.4s ease-in-out infinite;
+}
+
+/* A soft wave of light runs out over the top now and then, flat as the
+   top is seen. Only transform and opacity move. */
+.ring .wave {
+  inset: 0;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 calc(var(--light-width) * 0.006) rgba(var(--light), 0.85),
+    0 0 calc(var(--light-width) * 0.03) rgba(var(--light), 0.55),
+    inset 0 0 calc(var(--light-width) * 0.03) rgba(var(--light), 0.45);
+  opacity: 0;
+  animation: wave 6.5s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+
+.ring .wave.later {
+  animation-delay: -3.25s;
+}
+
+/* The lit parts of the real picture breathe, slowly and together. While the
+   platform turns they rest: the turning steps show it unlit. */
+.sheen {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.2s ease;
+}
+
+.sheen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: sheen 6.5s ease-in-out infinite;
+}
+
+.pad.turning .sheen {
+  opacity: 0;
+}
+
+.pad:not(.part-1) .sheen {
+  visibility: hidden;
+}
+
+.pad:not(.part-1) .sheen img {
+  animation-play-state: paused;
+}
+
+.lamps {
+  position: absolute;
+  inset: 0;
+}
+
+.lamps i {
+  position: absolute;
+  width: calc(var(--light-width) * 0.07);
+  aspect-ratio: 2 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 252 236),
+    rgba(var(--light), 0.75) 40%,
+    rgba(var(--light), 0)
+  );
+  opacity: 0;
+  animation: breathe 6.5s ease-in-out infinite;
+}
+
+.lamps i.big {
+  width: calc(var(--light-width) * 0.1);
+}
+
+/* The column of light rises out of the ring and fades upwards. */
+.beam {
+  --column: radial-gradient(
+    50% 100% at 50% 100%,
+    #000 0%,
+    #000 22%,
+    rgb(0 0 0 / 0.7) 45%,
+    rgb(0 0 0 / 0.3) 72%,
+    transparent 100%
+  );
+  --foot: linear-gradient(0deg, transparent 0%, rgb(0 0 0 / 0.6) 5%, #000 12%);
+  position: absolute;
+  left: calc(50% - var(--ring) * 210%);
+  bottom: calc(100% - var(--centre) * 100% - var(--ring) * 14% / var(--ratio));
+  width: calc(var(--ring) * 420%);
+  height: calc(var(--light-width) * 3);
+  -webkit-mask-image: var(--column), var(--foot);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--column), var(--foot);
+  mask-composite: intersect;
+  background: radial-gradient(
+    50% 100% at 50% 100%,
+    rgb(255 246 226 / 0.8),
+    rgba(var(--light), 0.62) 24%,
+    rgba(var(--light), 0.3) 55%,
+    rgba(var(--light), 0.08) 82%,
+    rgba(var(--light), 0) 100%
+  );
+  overflow: hidden;
+  animation: flicker 5.5s ease-in-out infinite;
+}
+
+/* The column grows out of the ring when the light comes on. */
+.pad .beam {
+  transform: scaleY(0.06);
+  transform-origin: 50% 100%;
+  transition: transform 1.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s;
+}
+
+.pad.lit .beam {
+  transform: none;
+}
+
+.beam::before {
+  content: "";
+  position: absolute;
+  inset: 6% 28% 0;
+  background: radial-gradient(
+    50% 100% at 50% 100%,
+    rgb(255 250 236 / 0.55),
+    rgba(var(--light), 0.22) 40%,
+    rgba(var(--light), 0.06) 75%,
+    transparent 100%
+  );
+}
+
+.haze {
+  position: absolute;
+  inset: 0 0 -400px;
+  background: var(--mist, none) 0 0 / 200px 200px;
+  opacity: 0.09;
+  animation: rise 16s linear infinite;
+}
+
+/* Sharp sparks and a few soft ones out of focus, behind and in front.
+   Each layer is one picture, drawn by motion/sparks.ts. */
+.sparks {
+  position: absolute;
+  left: calc(50% - var(--ring) * 160%);
+  bottom: calc(100% - var(--centre) * 100%);
+  width: calc(var(--ring) * 320%);
+  height: calc(var(--light-width) * 2);
+}
+
+.sparks.near {
+  z-index: 5;
+}
+
+.mist {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 22%;
+  height: 150%;
+  overflow: hidden;
+  opacity: 0.24;
+  filter: sepia(1) saturate(1.8) hue-rotate(var(--hue));
+  -webkit-mask-image: radial-gradient(48% 42% at 50% 72%, #000 20%, transparent 72%);
+  mask-image: radial-gradient(48% 42% at 50% 72%, #000 20%, transparent 72%);
+}
+
+.mist i {
+  position: absolute;
+  inset: 0 0 -300px -300px;
+  background: var(--mist, none) 0 0 / 300px 300px;
+  animation: drift 46s linear infinite;
+}
+
+.mist i + i {
+  inset: 0 0 -420px -420px;
+  background-size: 420px 420px;
+  opacity: 0.6;
+  animation: drift-far 70s linear infinite reverse;
+}
+
+.shadow {
+  position: absolute;
+  left: 50%;
+  top: 26%;
+  z-index: 2;
+  width: 50%;
+  height: 26%;
+  transform: translateX(-50%);
+  background: radial-gradient(50% 50% at 50% 50%, rgb(0 0 0 / 0.75), rgb(0 0 0 / 0) 70%);
+  animation: shadow 6.5s ease-in-out infinite;
+}
+
+.light-effects .mist,
+.light-effects .haze {
+  display: none;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes wave {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  12% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@keyframes sheen {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.03;
+  }
+  50% {
+    opacity: 0.62;
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes rise {
+  to {
+    transform: translate3d(0, -400px, 0);
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translate3d(300px, -300px, 0);
+  }
+}
+
+@keyframes drift-far {
+  to {
+    transform: translate3d(420px, -420px, 0);
+  }
+}
+
+@keyframes shadow {
+  0%,
+  100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translateX(-50%) scale(0.86);
+    opacity: 0.7;
+  }
+}
+
+/* Nothing floats up in front of people who asked for less movement. */
+@media (prefers-reduced-motion: reduce) {
+  .sparks,
+  .mist,
+  .ring .wave {
+    display: none;
+  }
+
+  .sheen img {
+    animation: none;
+    opacity: 0.8;
+  }
+
+  .pad .beam {
+    transform: none;
+    transition: none;
+  }
+}
