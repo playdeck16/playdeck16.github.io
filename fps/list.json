@@ -12,6 +12,11 @@
   "title": "Unreal Tournament 2003",
   "settings": "M1 Pro / 16 GB, full screen, 3456 × 2168. In a match with bots."
  },
+ "ut2004": {
+  "title": "Unreal Tournament 2004",
+  "settings": "M1 Pro / 16 GB, full screen, 3456 × 2160. 1on1-Albatross, a match with bots.",
+  "lens": "ut2004-lens.webp"
+ },
  "unreal2": {
   "title": "Unreal II",
   "settings": "M1 Pro / 16 GB, full screen, 1728 × 1084. Mission 2, Sanctuary, style Original, capped at 120."
