@@ -303,7 +303,8 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 24px; border: 0; bo
 .names.last li { border-bottom: 1px solid var(--line); }
 .soon span { white-space: nowrap; }
 .soon svg { width: 0.86em; height: 0.86em; margin-right: 0.28em; vertical-align: -0.08em; fill: currentColor; }
-.soon { margin-top: clamp(64px, 8vw, 120px); color: var(--accent); font: 700 clamp(30px, 4.6vw, 64px)/1.1 var(--display); text-wrap: balance; }
+.soon b { color: var(--accent); font-weight: inherit; }
+.soon { margin-top: clamp(64px, 8vw, 120px); color: var(--ink); font: 700 clamp(30px, 4.6vw, 64px)/1.1 var(--display); text-wrap: balance; }
 footer { padding-block: 32px 48px; border-top: 1px solid var(--line); }
 footer .wide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px var(--gap); }
 footer p { font-size: 14px; color: var(--mute); }
