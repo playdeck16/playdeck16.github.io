@@ -66,6 +66,7 @@ let state = { page: "carousel", game: "ut99" };
 let ready = false;
 let bubblesOn = true;
 let talk = null;       // What is being said: { page, step } or a scene of the beginning.
+let held = null;       // The same, kept while the bubbles are off.
 let place = null;      // Where the thing is in the app, or null.
 let behind = false;    // A dialog of the app is open.
 let scale = 1;
@@ -172,7 +173,8 @@ function words(text) {
 
 /** Fills the bubble with what is to be said now and points it there. */
 function say(what) {
-  talk = what;
+  held = what;
+  talk = bubblesOn ? what : null;
   const one = now();
   if (!one) {
     bubble.hidden = dot.hidden = true;
@@ -195,7 +197,7 @@ function say(what) {
     foot.append(count, ways);
   } else if (one.go) foot.append(document.createElement("small"), button(one.go[0], one.go[1], "go"));
   if (foot.childNodes.length) bubble.append(foot);
-  if (!one.stays) bubble.append(closer());
+  bubble.append(closer());
   bubble.setAttribute("role", "status");
   bubble.hidden = true;
   tell({ do: "watch", what: one.at ?? [] });
@@ -274,7 +276,7 @@ function step(way) {
   else say(null);
 }
 function dismiss() {
-  if (now() && !now().stays) say(null);
+  if (now()) say(null);
 }
 function onward(page) {
   if (page === "end") {
@@ -354,8 +356,10 @@ function bubbles(on) {
   bubblesOn = on;
   onOff.setAttribute("aria-checked", String(on));
   clearTimeout(coming);
-  if (on) arrive(true);
-  else (say(null), toast?.remove());
+  // In the beginning they go on with what is happening just now.
+  if (!on || scene) say(held);
+  else arrive(true);
+  if (!on) toast?.remove();
 }
 onOff.addEventListener("click", () => bubbles(!bubblesOn));
 
@@ -373,6 +377,9 @@ async function begin() {
   if (mine !== scene) return;
   frame.classList.add("here");
   root.dataset.state = "app";
+  // The switch is there from the first bubble on, the pages come afterwards.
+  tools.hidden = false;
+  for (const one of pages.children) one.disabled = true;
   const skip = button("Skip to the app", () => finish(true), "disc-skip");
   over.append(skip);
   const folder = document.createElement("div");
@@ -384,7 +391,7 @@ async function begin() {
 
   await wait(700);
   if (!on()) return;
-  say({ title: "Easy, just drop", text: "This is a folder full of old discs and archives. In it goes, just as it is.", stays: true });
+  say({ title: "Easy, just drop", text: "This is a folder full of old discs and archives. In it goes, just as it is." });
   const { clientWidth: w, clientHeight: h } = stage;
   const glide = folder.animate([
     { transform: `translate(${w * 0.56}px, ${h * 0.3}px) rotate(7deg)`, opacity: 0 },
@@ -397,11 +404,11 @@ async function begin() {
   if (!on()) return;
   tell({ do: "news", news: { kind: "files-dropped" } });
   folder.animate([{ transform: "translate(0, -8%) rotate(-2deg)", opacity: 1 }, { transform: "scale(0.25)", opacity: 0 }], { duration: 380, easing: "ease-in", fill: "both" });
-  say({ title: "Then wait", text: "Deck16 opens every archive and looks what's inside. Even the archive in the archive.", stays: true, dialog: true });
+  say({ title: "Then wait", text: "Deck16 opens every archive and looks what's inside. Even the archive in the archive.", dialog: true });
   await until("found", 9000);
   await wait(500);
   if (!on()) return;
-  say({ at: ["dialog[open] .btn.primary"], title: "Look what it found", text: "Nine games, right out of the pile. Untick what you don't want, or just take everything.", stays: true, dialog: true });
+  say({ at: ["dialog[open] .btn.primary"], title: "Look what it found", text: "Nine games, right out of the pile. Untick what you don't want, or just take everything.", dialog: true });
   // Whoever presses the button in the app itself is as right as the clock.
   await Promise.race([wait(5200), until("line", 60000)]);
   if (!on()) return;
@@ -412,7 +419,7 @@ async function begin() {
   tell({ do: "press", what: ".work-chip" });
   await wait(250);
   if (!on()) return;
-  say({ title: "Wait a bit more", text: "Now it unpacks, patches and sets up every game. On a real Mac that takes a while longer. Get a coffee.", stays: true, dialog: true });
+  say({ title: "Wait a bit more", text: "Now it unpacks, patches and sets up every game. On a real Mac that takes a while longer. Get a coffee.", dialog: true });
   await filled;
   await wait(900);
   if (on()) finish(false);
@@ -436,7 +443,7 @@ async function finish(skipped) {
     await wait(900);
   }
   if (mine !== scene) return;
-  tools.hidden = false;
+  for (const one of pages.children) one.disabled = false;
   seen.add("carousel");
   const go = () => (scene = 0, mark(), tell({ do: "pace", time: 900 }), say({ page: "carousel", step: 0 }));
   if (skipped) return void (scene = 0, mark(), arrive(true));
